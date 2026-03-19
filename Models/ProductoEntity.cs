@@ -42,5 +42,7 @@ namespace AbarrotesRS.BasedeDatos.Models
         public virtual ICollection<ProductoProveedorEntity> ProductoProveedor { get; set; } = new List<ProductoProveedorEntity>();
 
         public ICollection<DetallePedidoEntity> Detalles { get; set; }
+
+        public virtual ICollection<EquivalenciaUnidadEntity> Equivalencias { get; set; } = new List<EquivalenciaUnidadEntity>();
     }
 }

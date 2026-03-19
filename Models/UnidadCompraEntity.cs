@@ -12,5 +12,7 @@
 
         public bool estado { get; set; } = true;
 
+        public virtual ICollection<EquivalenciaUnidadEntity> Equivalencias { get; set; } = new List<EquivalenciaUnidadEntity>();
     }
+
 }

@@ -79,6 +79,100 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "AbarrotesRS.Controllers.DetallePedidoController",
+    "Method": "GetAll",
+    "RelativePath": "api/DetallePedido",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AbarrotesRS.Controllers.DetallePedidoController",
+    "Method": "Create",
+    "RelativePath": "api/DetallePedido",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "detalleDto",
+        "Type": "AbarrotesRS.DTO.DetallePedidoCreateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AbarrotesRS.Controllers.DetallePedidoController",
+    "Method": "GetById",
+    "RelativePath": "api/DetallePedido/consultarpedido/{clavePedido}/producto/{claveProducto}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clavePedido",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "claveProducto",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AbarrotesRS.Controllers.DetallePedidoController",
+    "Method": "Update",
+    "RelativePath": "api/DetallePedido/pedido/{clavePedido}/producto/{claveProducto}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clavePedido",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "claveProducto",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "detalleDto",
+        "Type": "AbarrotesRS.DTO.DetallePedidoDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AbarrotesRS.Controllers.DetallePedidoController",
+    "Method": "Delete",
+    "RelativePath": "api/DetallePedido/pedido/{clavePedido}/producto/{claveProducto}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clavePedido",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "claveProducto",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "AbarrotesRS.Controllers.EmpleadoController",
     "Method": "GetAll",
     "RelativePath": "api/Empleado",
@@ -106,24 +200,8 @@
   },
   {
     "ContainingType": "AbarrotesRS.Controllers.EmpleadoController",
-    "Method": "GetById",
-    "RelativePath": "api/Empleado/{claveEmpleado}",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "claveEmpleado",
-        "Type": "System.String",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "AbarrotesRS.Controllers.EmpleadoController",
     "Method": "Update",
-    "RelativePath": "api/Empleado/{claveEmpleado}",
+    "RelativePath": "api/Empleado/actualizarEmpleado/{claveEmpleado}",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -143,14 +221,109 @@
   },
   {
     "ContainingType": "AbarrotesRS.Controllers.EmpleadoController",
+    "Method": "GetById",
+    "RelativePath": "api/Empleado/ConsultarEmpleado/{claveEmpleado}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "claveEmpleado",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AbarrotesRS.Controllers.EmpleadoController",
     "Method": "Delete",
-    "RelativePath": "api/Empleado/{claveEmpleado}",
+    "RelativePath": "api/Empleado/eliminarEmpleado{claveEmpleado}",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
         "Name": "claveEmpleado",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AbarrotesRS.Controllers.EntregaController",
+    "Method": "GetAll",
+    "RelativePath": "api/Entrega",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AbarrotesRS.Controllers.EntregaController",
+    "Method": "Create",
+    "RelativePath": "api/Entrega",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "entregaDto",
+        "Type": "AbarrotesRS.DTO.EntregaDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AbarrotesRS.Controllers.EntregaController",
+    "Method": "Update",
+    "RelativePath": "api/Entrega/actualizarEntrega/{claveEntrega}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "claveEntrega",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "entregaDto",
+        "Type": "AbarrotesRS.DTO.EntregaDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AbarrotesRS.Controllers.EntregaController",
+    "Method": "GetById",
+    "RelativePath": "api/Entrega/consultarEntrega/{claveEntrega}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "claveEntrega",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AbarrotesRS.Controllers.EntregaController",
+    "Method": "Delete",
+    "RelativePath": "api/Entrega/eliminarEntrega/{claveEntrega}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "claveEntrega",
         "Type": "System.String",
         "IsRequired": true
       }
@@ -623,6 +796,85 @@
     "Parameters": [
       {
         "Name": "claveProveedor",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AbarrotesRS.Controllers.UnidadCompraController",
+    "Method": "GetAll",
+    "RelativePath": "api/UnidadCompra",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AbarrotesRS.Controllers.UnidadCompraController",
+    "Method": "Create",
+    "RelativePath": "api/UnidadCompra",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "AbarrotesRS.DTO.UnidadCompraDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AbarrotesRS.Controllers.UnidadCompraController",
+    "Method": "Update",
+    "RelativePath": "api/UnidadCompra/acualizarUnidadCompra/{ClaveUnidadCompra}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ClaveUnidadCompra",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "AbarrotesRS.DTO.UnidadCompraDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AbarrotesRS.Controllers.UnidadCompraController",
+    "Method": "GetById",
+    "RelativePath": "api/UnidadCompra/consultarUnidadCompra/{ClaveUnidadCompra}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ClaveUnidadCompra",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AbarrotesRS.Controllers.UnidadCompraController",
+    "Method": "Delete",
+    "RelativePath": "api/UnidadCompra/eliminarUnidadCompra/{ClaveUnidadCompra}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "ClaveUnidadCompra",
         "Type": "System.String",
         "IsRequired": true
       }

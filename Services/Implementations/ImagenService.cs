@@ -4,7 +4,7 @@ using System;
 using System.IO;
 using System.Threading.Tasks;
 
-namespace AReyes.Services.Implementations
+namespace AbarrotesRS.Services.Implementations
 {
     public class ImagenService : IImagenService
     {

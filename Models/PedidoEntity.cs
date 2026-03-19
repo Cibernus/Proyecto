@@ -16,4 +16,6 @@ public class PedidoEntity
     public ProveedorEntity Proveedor { get; set; }
 
     public ICollection<DetallePedidoEntity> Detalles { get; set; }
+
+    public virtual EntregaEntity? Entrega { get; set; }
 }

@@ -40,6 +40,32 @@ namespace AbarrotesRS.Migrations
                     b.ToTable("Empresas", (string)null);
                 });
 
+            modelBuilder.Entity("AbarrotesRS.BasedeDatos.Models.EquivalenciaUnidadEntity", b =>
+                {
+                    b.Property<string>("claveProducto")
+                        .HasColumnType("varchar(18)")
+                        .HasColumnName("claveProducto");
+
+                    b.Property<string>("claveUnidadCompra")
+                        .HasColumnType("varchar(18)")
+                        .HasColumnName("claveUnidadCompra");
+
+                    b.Property<decimal>("factor_conversion")
+                        .HasColumnType("numeric")
+                        .HasColumnName("factor_conversion");
+
+                    b.Property<string>("unidad_base")
+                        .IsRequired()
+                        .HasColumnType("nombre_unidad_enum")
+                        .HasColumnName("unidad_base");
+
+                    b.HasKey("claveProducto", "claveUnidadCompra");
+
+                    b.HasIndex("claveUnidadCompra");
+
+                    b.ToTable("EquivalenciasUnidad", (string)null);
+                });
+
             modelBuilder.Entity("AbarrotesRS.BasedeDatos.Models.IndependienteEntity", b =>
                 {
                     b.Property<string>("claveProveedor")
@@ -193,7 +219,7 @@ namespace AbarrotesRS.Migrations
 
                     b.Property<string>("tipo_stock")
                         .IsRequired()
-                        .HasColumnType("tipo_valor_enum");
+                        .HasColumnType("tipo_unidad_nuevo");
 
                     b.HasKey("claveUnidadCompra")
                         .HasName("PK_ClaveunidadCompra");
@@ -311,6 +337,52 @@ namespace AbarrotesRS.Migrations
                     b.HasIndex("Claveproducto");
 
                     b.ToTable("DetallePedido", (string)null);
+                });
+
+            modelBuilder.Entity("AbarrotesRS.Models.EntregaEntity", b =>
+                {
+                    b.Property<string>("claveEntrega")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("varchar(18)")
+                        .HasColumnName("claveEntrega")
+                        .HasDefaultValueSql("generar_clave_entrega()");
+
+                    b.Property<string>("clavePedido")
+                        .IsRequired()
+                        .HasColumnType("varchar(18)")
+                        .HasColumnName("clavePedido");
+
+                    b.Property<string>("descripcion")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("descripcion");
+
+                    b.Property<string>("estado")
+                        .IsRequired()
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("estado");
+
+                    b.Property<DateTime>("fecha_entrega")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp")
+                        .HasColumnName("fecha_entrega")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.Property<string>("tipo_entrega")
+                        .IsRequired()
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("tipo_entrega");
+
+                    b.Property<double>("total")
+                        .HasColumnType("double precision")
+                        .HasColumnName("total");
+
+                    b.HasKey("claveEntrega");
+
+                    b.HasIndex("clavePedido")
+                        .IsUnique();
+
+                    b.ToTable("Entregas", (string)null);
                 });
 
             modelBuilder.Entity("AbarrotesRS.Models.ProductoProveedorEntity", b =>
@@ -443,6 +515,25 @@ namespace AbarrotesRS.Migrations
                     b.Navigation("Proveedor");
                 });
 
+            modelBuilder.Entity("AbarrotesRS.BasedeDatos.Models.EquivalenciaUnidadEntity", b =>
+                {
+                    b.HasOne("AbarrotesRS.BasedeDatos.Models.ProductoEntity", "Producto")
+                        .WithMany("Equivalencias")
+                        .HasForeignKey("claveProducto")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AbarrotesRS.BasedeDatos.Models.UnidadCompraEntity", "UnidadCompra")
+                        .WithMany("Equivalencias")
+                        .HasForeignKey("claveUnidadCompra")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Producto");
+
+                    b.Navigation("UnidadCompra");
+                });
+
             modelBuilder.Entity("AbarrotesRS.BasedeDatos.Models.IndependienteEntity", b =>
                 {
                     b.HasOne("AbarrotesRS.BasedeDatos.Models.ProveedorEntity", "Proveedor")
@@ -508,6 +599,17 @@ namespace AbarrotesRS.Migrations
                     b.Navigation("Producto");
                 });
 
+            modelBuilder.Entity("AbarrotesRS.Models.EntregaEntity", b =>
+                {
+                    b.HasOne("PedidoEntity", "Pedido")
+                        .WithOne("Entrega")
+                        .HasForeignKey("AbarrotesRS.Models.EntregaEntity", "clavePedido")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Pedido");
+                });
+
             modelBuilder.Entity("AbarrotesRS.Models.ProductoProveedorEntity", b =>
                 {
                     b.HasOne("AbarrotesRS.BasedeDatos.Models.ProductoEntity", "Producto")
@@ -550,6 +652,8 @@ namespace AbarrotesRS.Migrations
                 {
                     b.Navigation("Detalles");
 
+                    b.Navigation("Equivalencias");
+
                     b.Navigation("ProductoProveedor");
                 });
 
@@ -558,6 +662,11 @@ namespace AbarrotesRS.Migrations
                     b.Navigation("Pedidos");
 
                     b.Navigation("Productos");
+                });
+
+            modelBuilder.Entity("AbarrotesRS.BasedeDatos.Models.UnidadCompraEntity", b =>
+                {
+                    b.Navigation("Equivalencias");
                 });
 
             modelBuilder.Entity("AbarrotesRS.BasedeDatos.Models.UnidadMedidaEntity", b =>
@@ -583,6 +692,8 @@ namespace AbarrotesRS.Migrations
             modelBuilder.Entity("PedidoEntity", b =>
                 {
                     b.Navigation("Detalles");
+
+                    b.Navigation("Entrega");
                 });
 #pragma warning restore 612, 618
         }

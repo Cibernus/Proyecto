@@ -62,18 +62,27 @@ namespace AbarrotesRS.Repositories.Implementations
         // Actualizar datos del empleado
         public async Task UpdateAsync(string claveEmpleado, EmpleadoDTO dto)
         {
-            var entity = await _context.Empleados.FirstOrDefaultAsync(e => e.claveEmpleado == claveEmpleado);
-            if (entity == null)
-                throw new KeyNotFoundException($"Empleado {claveEmpleado} no existe.");
-
-            entity.nombre = dto.nombre;
-            entity.apellido_paterno = dto.apellido_paterno;
-            entity.apellido_materno = dto.apellido_materno;
-            entity.telefono = dto.telefono;
-            entity.curp = dto.curp;
-
-            _context.Empleados.Update(entity);
-            await _context.SaveChangesAsync();
+            // Ejecutamos el procedimiento almacenado "seguro"
+            // Nota: El orden de los parámetros debe coincidir con el PROCEDURE de SQL
+            try
+            {
+                await _context.Database.ExecuteSqlInterpolatedAsync($@"
+            CALL actualizar_empleado_seguro(
+                {claveEmpleado}, 
+                {dto.nombre}, 
+                {dto.apellido_paterno}, 
+                {dto.apellido_materno}, 
+                {dto.telefono}, 
+                {dto.estado},
+                 {dto.curp}
+            )");
+            }
+            catch (Exception ex)
+            {
+                // Si el SP lanza un RAISE EXCEPTION (ej. el empleado no existe o teléfono inválido), 
+                // llegará aquí con el mensaje descriptivo de Postgres.
+                throw new Exception(ex.Message);
+            }
         }
 
         // Eliminación lógica (la BD se encarga de marcar estado)

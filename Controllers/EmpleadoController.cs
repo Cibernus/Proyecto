@@ -36,7 +36,7 @@ namespace AbarrotesRS.Controllers
         }
 
         // GET: api/Empleado/{clave}
-        [HttpGet("{claveEmpleado}")]
+        [HttpGet("ConsultarEmpleado/{claveEmpleado}")]
         public async Task<IActionResult> GetById(string claveEmpleado)
         {
             try
@@ -91,7 +91,7 @@ namespace AbarrotesRS.Controllers
 
 
         // PUT: api/Empleado/{clave}
-        [HttpPut("{claveEmpleado}")]
+        [HttpPut("actualizarEmpleado/{claveEmpleado}")]
         public async Task<IActionResult> Update(string claveEmpleado, [FromBody] EmpleadoDTO empleado)
         {
             try
@@ -114,7 +114,7 @@ namespace AbarrotesRS.Controllers
         }
 
         // DELETE: api/Empleado/{clave}
-        [HttpDelete("{claveEmpleado}")]
+        [HttpDelete("eliminarEmpleado{claveEmpleado}")]
         public async Task<IActionResult> Delete(string claveEmpleado)
         {
             try

@@ -2,10 +2,27 @@
 {
     public class DetallePedidoDTO
     {
-        public string Clavepedido { get; set; }
+      
+        public decimal cantidad { get; set; }
+        public string descripcion { get; set; }
+        public string tipo_detalle { get; set; }
+    }
+
+
+    public class DetallePedidoCreateDTO
+    {
+        public string ClavePedido { get; set; }
         public string Claveproducto { get; set; }
         public decimal cantidad { get; set; }
         public string descripcion { get; set; }
         public string tipo_detalle { get; set; }
     }
+
+
+
+
+
+
+
+
 }

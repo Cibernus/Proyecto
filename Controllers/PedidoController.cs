@@ -43,12 +43,30 @@ namespace AbarrotesRS.Controllers
             return Ok(pedido);
         }
 
-        // POST: api/pedido
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] PedidoDTO pedido)
         {
-            var entity = await _pedidoService.CreateAsync(pedido);
-            return CreatedAtAction(nameof(GetById), new { clave = entity.ClavePedido }, entity);
+            try
+            {
+                var entity = await _pedidoService.CreateAsync(pedido);
+                // Si todo sale bien, devolvemos el 201 Created
+                return CreatedAtAction(nameof(GetById), new { clave = entity.ClavePedido }, entity);
+            }
+            catch (Npgsql.PostgresException ex)
+            {
+                // Esto captura el mensaje que escribimos en el RAISE EXCEPTION del SP
+                // Ejemplo: "Error: El empleado EMP-456 no existe"
+                return BadRequest(new
+                {
+                    error = ex.MessageText,
+                    codigo = ex.SqlState
+                });
+            }
+            catch (Exception ex)
+            {
+                // Para cualquier otro error inesperado de C#
+                return StatusCode(500, new { error = "Ocurrió un error interno en el servidor." });
+            }
         }
 
         // PUT: api/pedido/{clave}

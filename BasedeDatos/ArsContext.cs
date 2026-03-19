@@ -25,6 +25,12 @@ namespace AbarrotesRS.BasedeDatos
         public virtual DbSet<PedidoEntity> Pedidos { get; set; }
         public virtual DbSet<DetallePedidoEntity> DetallePedido { get; set; }
 
+        public virtual DbSet<EntregaEntity> Entregas{ get; set; }
+
+        public virtual DbSet<EquivalenciaUnidadEntity> EquivalenciasUnidad { get; set; }
+
+
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -168,7 +174,7 @@ namespace AbarrotesRS.BasedeDatos
                     .IsRequired();
 
                 entity.Property(u => u.tipo_stock)
-                    .HasColumnType("tipo_valor_enum")
+                    .HasColumnType("tipo_unidad_nuevo")
                     .IsRequired();
 
                 entity.Property(u => u.estado)
@@ -454,6 +460,106 @@ namespace AbarrotesRS.BasedeDatos
                     .WithMany(pr => pr.Detalles) // Un producto puede aparecer en muchos detalles
                     .HasForeignKey(d => d.Claveproducto)
                     .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<EntregaEntity>(entity =>
+            {
+                // Nombre de la tabla exacto
+                entity.ToTable("Entregas");
+
+                // Primary Key: claveEntrega VARCHAR(18)
+                entity.HasKey(e => e.claveEntrega);
+                entity.Property(e => e.claveEntrega)
+                    .HasColumnName("claveEntrega")
+                    .HasColumnType("varchar(18)") // Tipo de dato exacto del SQL
+                    .HasDefaultValueSql("generar_clave_entrega()");
+
+                // fecha_entrega TIMESTAMP
+                entity.Property(e => e.fecha_entrega)
+                    .HasColumnName("fecha_entrega")
+                    .HasColumnType("timestamp") // Tipo de dato exacto del SQL
+                    .HasDefaultValueSql("NOW()")
+                    .IsRequired();
+
+                // estado VARCHAR(20)
+                entity.Property(e => e.estado)
+                    .HasColumnName("estado")
+                    .HasColumnType("varchar(20)") // Tipo de dato exacto del SQL
+                    .IsRequired();
+
+                // total DOUBLE PRECISION
+                entity.Property(e => e.total)
+                    .HasColumnName("total")
+                    .HasColumnType("double precision") // Tipo de dato exacto del SQL
+                    .IsRequired();
+
+                // descripcion VARCHAR(255)
+                entity.Property(e => e.descripcion)
+                    .HasColumnName("descripcion")
+                    .HasColumnType("varchar(255)") // Tipo de dato exacto del SQL
+                    .IsRequired();
+
+                // tipo_entrega VARCHAR(100)
+                entity.Property(e => e.tipo_entrega)
+                    .HasColumnName("tipo_entrega")
+                    .HasColumnType("varchar(100)") // Tipo de dato exacto del SQL
+                    .IsRequired();
+
+                // clavePedido VARCHAR(18) (Foreign Key y Unique)
+                entity.Property(e => e.clavePedido)
+                    .HasColumnName("clavePedido")
+                    .HasColumnType("varchar(18)") // Tipo de dato exacto del SQL
+                    .IsRequired();
+
+                // Configuración de la Relación 1:1
+                entity.HasOne(e => e.Pedido)
+                    .WithOne(p => p.Entrega)
+                    .HasForeignKey<EntregaEntity>(e => e.clavePedido)
+                    .IsRequired();
+
+                // Aseguramos el UNIQUE para que sea 1:1 real
+                entity.HasIndex(e => e.clavePedido).IsUnique();
+            });
+
+
+            modelBuilder.Entity<EquivalenciaUnidadEntity>(entity =>
+            {
+                entity.ToTable("EquivalenciasUnidad");
+
+                // 1. Clave Primaria Compuesta (PK de dos columnas)
+                entity.HasKey(e => new { e.claveProducto, e.claveUnidadCompra });
+
+                // 2. Mapeo de Atributos con tipos de datos SQL exactos
+                entity.Property(e => e.claveProducto)
+                    .HasColumnName("claveProducto")
+                    .HasColumnType("varchar(18)")
+                    .IsRequired();
+
+                entity.Property(e => e.claveUnidadCompra)
+                    .HasColumnName("claveUnidadCompra")
+                    .HasColumnType("varchar(18)")
+                    .IsRequired();
+
+                entity.Property(e => e.factor_conversion)
+                    .HasColumnName("factor_conversion")
+                    .HasColumnType("numeric") // Respetamos NUMERIC
+                    .IsRequired();
+
+                entity.Property(e => e.unidad_base)
+                    .HasColumnName("unidad_base")
+                    .HasColumnType("nombre_unidad_enum") // Tu ENUM de Postgres
+                    .IsRequired();
+
+                // 3. Configuración de Relaciones N:N (Foreign Keys)
+                entity.HasOne(e => e.Producto)
+                    .WithMany(p => p.Equivalencias) // Requiere la colección en ProductoEntity
+                    .HasForeignKey(e => e.claveProducto)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(e => e.UnidadCompra)
+                    .WithMany(u => u.Equivalencias) // Requiere la colección en UnidadCompraEntity
+                    .HasForeignKey(e => e.claveUnidadCompra)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
 
 
